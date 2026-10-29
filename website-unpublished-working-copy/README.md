@@ -44,3 +44,10 @@ Checked in headless Chromium at 390, 820 and 1280 px: split/undo/redo, text, loo
 - 16:9 (`wide`, 1920×1080) joins 9:16, 4:5 and 1:1; text scales by the short side so it sizes correctly in every format.
 - Ten creator templates (Get Ready With Me, Day in My Life, Before & After, POV, Top 3, Quote Card, Honest Review, Storytime, Channel Intro, Monetize Your Life) with new layouts; 34 templates total. Looks now use 15 typefaces (Google Fonts with fallbacks) and new photo motions (zoom out, punch, Ken Burns, tilt). Template previews use their own sample framing.
 - Checked in headless Chromium: an 8-second clip with its own sound imported at full length; music was blocked until the rights box was ticked; the export decoded with an audio track (≈7.9 s, audible level); five new templates applied at phone width (Channel Intro switched to 16:9); no page errors. Not checked: microphone recording on a device, Safari/iPhone export, Google Fonts rendering (fonts are blocked in the test environment).
+
+### Whole app together — October 28, 2026 (unpublished)
+
+- The studio's bottom bar has an **Editor** tab, and the upload screen links to the full editor.
+- Editor drafts save automatically about a second after each change once your own photos or videos are in, and right away with **Save** in the top bar. They include music and voiceovers. Reopening the editor offers **Continue** on the latest draft; all drafts are under **Drafts**.
+- `scripts/build-embed.mjs` packs the editor into one HTML file for the iPhone app (`embed/editor.html` and `../iphone-app-recovered-v1/src/studio/editorHtml.ts`). Inside the app, exports go to Photos or the share sheet, the ✕ returns to the app, and photos from a spin open in the editor.
+- Checked in headless Chromium: autosave, reload and Continue restored a 2-clip draft with edited text; the packed editor started in a simulated app web view, imported a handed-over photo, sent an export back in parts and closed; studio → Editor tab opened the editor. Web tests 16/16, build and artifact validation pass.

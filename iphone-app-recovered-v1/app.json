@@ -10,7 +10,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.hallicastleberry.postroulette",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "Record a voiceover for your post in the editor."
       }
     },
     "android": {

@@ -289,7 +289,7 @@ void tlTouches;
 
 // ---------- selection & toolbars ----------
 function select(next) { sel = next; if (next?.type === 'clip') { const i = post.photoIds.indexOf(next.id), st = starts()[i]; if (time < st || time >= st + clipDurations(post)[i]) { time = st + .01; followPlayhead(); } } closeSheet(); refresh(); }
-const T_ROOT = [['edit', 'Edit', 'edit'], ['media', 'Add media', 'plus'], ['audio', 'Audio', 'music'], ['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['effects', 'Effects', 'effects'], ['filters', 'Filters', 'filter'], ['looks', 'Looks', 'looks'], ['adjust', 'Adjust', 'adjust'], ['ratio', 'Format', 'ratio'], ['transition', 'Transitions', 'trans'], ['caption', 'Caption', 'caption'], ['projects', 'Projects', 'folder']];
+const T_ROOT = [['edit', 'Edit', 'edit'], ['media', 'Add media', 'plus'], ['audio', 'Audio', 'music'], ['projects', 'Drafts', 'folder'], ['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['effects', 'Effects', 'effects'], ['filters', 'Filters', 'filter'], ['looks', 'Looks', 'looks'], ['adjust', 'Adjust', 'adjust'], ['ratio', 'Format', 'ratio'], ['transition', 'Transitions', 'trans'], ['caption', 'Caption', 'caption']];
 const T_CLIP = [['split', 'Split', 'split'], ['volume', 'Volume', 'volume'], ['speed', 'Speed', 'speed'], ['crop', 'Frame', 'crop'], ['filters', 'Filters', 'filter'], ['adjust', 'Adjust', 'adjust'], ['transition', 'Transition', 'trans'], ['duplicate', 'Duplicate', 'copy'], ['replace', 'Replace', 'replace'], ['moveL', 'Move left', 'left'], ['moveR', 'Move right', 'right'], ['delete', 'Delete', 'trash']];
 const T_TEXT = [['textEdit', 'Edit', 'pencil'], ['font', 'Font', 'font'], ['style', 'Style', 'style'], ['animate', 'Animate', 'anim'], ['splitLayer', 'Split', 'split'], ['duplicate', 'Duplicate', 'copy'], ['front', 'To front', 'front'], ['delete', 'Delete', 'trash']];
 const T_AUDIO = [['soundVolume', 'Volume', 'volume'], ['splitSound', 'Split', 'split'], ['muteSound', 'Mute', 'mute'], ['duplicate', 'Duplicate', 'copy'], ['delete', 'Delete', 'trash']];
@@ -489,7 +489,7 @@ $('sheetDone').onclick = () => { closeSheet(); refresh(); };
 function openSheet(name) {
   tool = name; setPlaying(false);
   const body = $('sheetBody'), l = sel?.type === 'layer' ? layer(sel.id) : null, cid = sel?.type === 'clip' ? sel.id : clipAt().id, s = settings(cid), m = media.get(cid);
-  const titles = { audio: 'Audio', volume: 'Clip sound', soundVolume: 'Volume & fades', textEdit: 'Text', font: 'Font', style: 'Style', animate: 'Animation', stickerSize: 'Size', stickers: 'Stickers', effects: 'Effects', filters: 'Filters', looks: 'Looks', adjust: 'Adjust', ratio: 'Format', transition: 'Transition', caption: 'Caption', projects: 'Projects', speed: 'Speed', crop: 'Frame', export: 'Export' };
+  const titles = { audio: 'Audio', volume: 'Clip sound', soundVolume: 'Volume & fades', textEdit: 'Text', font: 'Font', style: 'Style', animate: 'Animation', stickerSize: 'Size', stickers: 'Stickers', effects: 'Effects', filters: 'Filters', looks: 'Looks', adjust: 'Adjust', ratio: 'Format', transition: 'Transition', caption: 'Caption', projects: 'Drafts', speed: 'Speed', crop: 'Frame', export: 'Export' };
   $('sheetTitle').textContent = titles[name] || name;
   let html = '';
   if (name === 'textEdit' && l) html = `<textarea class="field" id="textValue" rows="3" aria-label="Text">${esc(l.text)}</textarea>${chips('font', FONTS.map(([v, n]) => [v, `<b style="font-family:${FAMILIES[v]}">Aa</b>${n}`]), l.font, 'font')}<div class="row wrap">${INKS.map(c => `<button class="swatch ${c === l.ink ? 'on' : ''}" data-ink="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}<input type="color" id="inkPick" value="${l.ink}" aria-label="Custom color"></div>`;
@@ -586,8 +586,9 @@ function pickFiles() { const f = $('filePick'); f.value = ''; f.click(); }
 let audioKind = 'music';
 function pickAudio(kind) { audioKind = kind; const f = $('audioPick'); f.value = ''; f.click(); }
 $('audioPick').onchange = async e => { const f = selectionSnapshot(e.target.files)[0]; if (!f) return; try { await addAudioFile(f, audioKind); toast(audioKind === 'music' ? 'Music added. Drag it on the timeline to line it up.' : 'Voice memo added.'); closeSheet(); } catch (err) { toast(err.message); } };
-$('filePick').onchange = async e => {
-  const files = selectionSnapshot(e.target.files); if (!files.length) return;
+$('filePick').onchange = e => addFiles(selectionSnapshot(e.target.files));
+async function addFiles(files) {
+  if (!files.length) return;
   toast(`Adding ${files.length} item${files.length > 1 ? 's' : ''}…`);
   const added = []; let failed = 0;
   for (const f of files) { try { added.push(await importFile(f)); } catch { failed++; } }
@@ -599,28 +600,42 @@ $('filePick').onchange = async e => {
   post.photoIds.splice(at, 0, ...added.map(a => a.id));
   for (const a of added) post.clipSettings[a.id] = { duration: a.kind === 'video' ? Math.max(.5, round1(a.duration)) : 3, trim: 0, speed: 1 };
   refresh(); toast(`${added.length} added${failed ? `, ${failed} could not open` : ''}.`);
-};
+}
 
 // ---------- drafts ----------
-async function saveDraft() {
-  if (post.photoIds.some(id => media.get(id)?.sample)) { toast('Add your own photos or videos before saving.'); return; }
+// Drafts save automatically a moment after each change (once your own media is in),
+// and the Save button in the top bar saves right away.
+const storedMedia = new Set(); let savedSnapshot = '', saving = false;
+const usesSamples = () => post.photoIds.some(id => media.get(id)?.sample);
+function paintSave(state) { const b = $('saveBtn'); b.dataset.state = state; b.querySelector('span').textContent = state === 'saved' ? 'Saved' : state === 'saving' ? 'Saving…' : 'Save'; }
+async function saveDraft(quiet = false) {
+  if (usesSamples()) { if (!quiet) toast('Add your own photos or videos first. Drafts save your own work, not the samples.'); return; }
+  if (saving) return; saving = true; paintSave('saving');
   try {
-    for (const id of post.photoIds) { const { element, url, ...saved } = media.get(id); await store.put('media', saved); }
+    for (const id of post.photoIds) { if (storedMedia.has(id)) continue; const { element, url, buffer, ...saved } = media.get(id); await store.put('media', saved); storedMedia.add(id); }
     const small = document.createElement('canvas'); small.width = 240; small.height = Math.round(240 * canvas.height / canvas.width);
     small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
     post.updatedAt = Date.now();
     const audioFiles = [...new Set((post.audio || []).map(a => a.mediaId))].map(id => media.get(id)).filter(Boolean).map(({ id, name, kind, blob, duration }) => ({ id, name, kind, blob, duration }));
     await store.put('drafts', { ...JSON.parse(snapshot()), audioFiles, thumb: small.toDataURL('image/jpeg', .78), updatedAt: post.updatedAt });
-    toast('Draft saved on this device.');
-  } catch { toast('This browser won’t save drafts here. Export your post before closing.'); }
+    savedSnapshot = snapshot(); paintSave('saved'); if (!quiet) toast('Draft saved. Find it any time in Drafts.');
+  } catch { paintSave('idle'); if (!quiet) toast('This browser won’t save drafts here. Export your post before closing.'); }
+  finally { saving = false; }
 }
+// Save once the edits have settled for a moment (the same snapshot seen twice in a row).
+let lastSeen = '';
+setInterval(() => {
+  if (!post || exporting || saving || usesSamples() || dragging) return;
+  const now = snapshot(); if (now === savedSnapshot) { lastSeen = now; return; }
+  paintSave('idle'); if (now === lastSeen) saveDraft(true); lastSeen = now;
+}, 1200);
 async function openDraft(id) {
   try {
     const d = (await store.list('drafts')).find(x => x.id === id); if (!d) throw new Error();
     const items = await store.list('media');
     for (const pid of d.photoIds) if (!media.has(pid)) { const it = items.find(x => x.id === pid); if (!it) throw new Error('missing'); await hydrate(it); }
     for (const f of d.audioFiles || []) if (!media.has(f.id)) { try { const buffer = await mixer.decode(f.blob); media.set(f.id, { ...f, buffer, wave: waveform(buffer, Math.min(2400, Math.ceil(buffer.duration * 40)), 40) }); } catch {} }
-    post = normalize(d); undoStack = []; redoStack = []; sel = null; time = 0; paintHistory(); closeSheet(); sizeCanvas(canvas, previewScale()); refresh(); toast('Draft opened.');
+    post = normalize(d); for (const pid of post.photoIds) storedMedia.add(pid); savedSnapshot = snapshot(); paintSave('saved'); undoStack = []; redoStack = []; sel = null; time = 0; paintHistory(); closeSheet(); sizeCanvas(canvas, previewScale()); refresh(); toast('Draft opened.');
   } catch { toast('A photo in this draft is missing on this device.'); }
 }
 // Drafts made in the main studio use a separate headline; bring it onto the timeline.
@@ -659,6 +674,12 @@ function showResult(blob, name) {
   $('exDownload').href = exportUrl; $('exDownload').download = name; $('exDone').hidden = false;
   const v = $('exPreview'); if (blob.type.startsWith('video/')) { v.src = exportUrl; v.hidden = false; } else v.hidden = true;
   const file = new File([blob], name, { type: blob.type });
+  if (EMBED) {
+    $('exDownload').textContent = 'Save to Photos'; $('exDownload').removeAttribute('download');
+    $('exDownload').onclick = e => { e.preventDefault(); $('exStatus').textContent = 'Sending to your phone…'; sendToApp(blob, name, 'save'); };
+    $('exShare').hidden = false; $('exShare').onclick = () => { $('exStatus').textContent = 'Opening share…'; sendToApp(blob, name, 'share'); };
+    return;
+  }
   $('exShare').hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
   $('exShare').onclick = () => navigator.share({ files: [file], title: 'Post Roulette' }).catch(() => {});
 }
@@ -693,9 +714,32 @@ function wireExport() {
   };
 }
 $('exportBtn').onclick = () => openSheet('export');
+$('saveBtn').onclick = () => saveDraft();
 $('ratioBtn').onclick = () => openSheet('ratio');
 $('fullBtn').onclick = () => { $('app').classList.toggle('full'); if ($('app').classList.contains('full')) setPlaying(true); };
 $('preview').addEventListener('dblclick', e => { if ($('app').classList.contains('full') && !e.target.closest('.selbox')) $('app').classList.remove('full'); });
+
+// ---------- inside the iPhone app ----------
+// The app shows this editor in a web view. Finished files go to the app, which saves
+// them to Photos or opens the share sheet; the app can also hand over spun photos.
+const EMBED = !!window.ReactNativeWebView;
+const toApp = msg => window.ReactNativeWebView?.postMessage(JSON.stringify(msg));
+async function sendToApp(blob, name, action) {
+  const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); });
+  const id = uid('file'), size = 512 * 1024, parts = Math.ceil(data.length / size);
+  toApp({ type: 'file-start', id, name, mime: blob.type, parts });
+  for (let i = 0; i < parts; i++) { toApp({ type: 'file-chunk', id, index: i, data: data.slice(i * size, (i + 1) * size) }); await new Promise(r => setTimeout(r, 0)); }
+  toApp({ type: 'file-end', id, action });
+}
+if (EMBED) {
+  document.documentElement.classList.add('embedded');
+  document.querySelector('.bar a.icon-btn')?.addEventListener('click', e => { e.preventDefault(); setPlaying(false); toApp({ type: 'close' }); });
+  window.postRouletteImport = async items => {
+    const files = items.map(it => { const bin = atob(it.base64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new File([bytes], it.name || 'photo.jpg', { type: it.mime || 'image/jpeg' }); });
+    await addFiles(files);
+  };
+  window.postRouletteNotice = text => toast(text);
+}
 
 // ---------- keyboard ----------
 document.addEventListener('keydown', e => {
@@ -715,12 +759,14 @@ const previewScale = () => .5;
 function fitCanvas() { const box = $('canvasWrap').getBoundingClientRect(), k = Math.min(box.width / canvas.width, box.height / canvas.height); canvas.style.width = Math.floor(canvas.width * k) + 'px'; canvas.style.height = Math.floor(canvas.height * k) + 'px'; }
 new ResizeObserver(fitCanvas).observe($('canvasWrap'));
 function refresh(rebuildToolbar = true) {
+  if (!post) return;
   fitCanvas();
   time = clamp(time, 0, Math.max(0, total() - .01));
   renderTimeline(); if (rebuildToolbar) renderToolbar(); followPlayhead();
   $('sampleNote').hidden = !post.photoIds.some(id => media.get(id)?.sample);
 }
 function start() {
+  savedSnapshot = ''; storedMedia.clear(); if ($('saveBtn')) paintSave('idle');
   const ids = SAMPLES.map(s => s[0]).filter(id => media.has(id));
   post = fromTemplate(templates.find(t => t.id === 'next-chapter') || templates[0], ids.length ? ids : []);
   undoStack = []; redoStack = []; sel = null; time = 0; paintHistory();
@@ -730,10 +776,17 @@ addEventListener('resize', () => refresh(false));
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPlaying(false); });
 renderToolbar();
 await loadSamples();
-// Load every display face before drawing so previews and exports use the real fonts.
-await Promise.race([Promise.all(Object.values(FAMILIES).map(f => document.fonts?.load(`700 40px ${f}`).catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
 const draftId = new URLSearchParams(location.search).get('draft');
 start();
+if (EMBED) toApp({ type: 'ready' });
+// Ask for every display face up front so previews and exports use the real fonts.
+Object.values(FAMILIES).forEach(f => document.fonts?.load(`700 40px ${f}`).catch(() => {}));
 if (draftId) openDraft(draftId);
+else store.list('drafts').then(list => {
+  const last = list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0]; if (!last) return;
+  const b = $('resume'); b.hidden = false; b.querySelector('b').textContent = last.name || 'your draft';
+  b.onclick = () => { b.hidden = true; openDraft(last.id); };
+  setTimeout(() => { b.hidden = true; }, 12000);
+}).catch(() => {});
 requestAnimationFrame(loop);
 window.__editor = { get post() { return post; }, get time() { return time; }, set time(v) { time = v; followPlayhead(); }, select, runTool, openSheet, get sel() { return sel; }, media };

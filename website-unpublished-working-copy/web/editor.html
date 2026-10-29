@@ -59,6 +59,7 @@
     <span class="bar-space"></span>
     <button class="icon-btn" id="undo" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button>
     <button class="icon-btn" id="redo" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button>
+    <button class="savebtn" id="saveBtn" data-state="idle" aria-label="Save draft"><svg><use href="#i-folder"/></svg><span>Save</span></button>
     <button class="export" id="exportBtn">Export</button>
   </header>
 
@@ -72,6 +73,7 @@
         <span class="sel-h sel-rot" data-sel="rotate" aria-label="Drag to rotate and resize"><svg><use href="#i-rotate"/></svg></span>
       </div>
     </div>
+    <button class="resume" id="resume" hidden>Continue <b></b> →</button>
     <p class="sample-note" id="sampleNote" hidden>Sample photos. Tap <b>+</b> on the timeline to add yours.</p>
   </main>
 

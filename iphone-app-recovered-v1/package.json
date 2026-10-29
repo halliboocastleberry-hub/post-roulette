@@ -8,7 +8,8 @@
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "export:ios": "expo export --platform ios --output-dir build-ios"
+    "export:ios": "expo export --platform ios --output-dir build-ios",
+    "build:editor": "node ../website-unpublished-working-copy/scripts/build-embed.mjs ../website-unpublished-working-copy/embed/editor.html --ts src/studio/editorHtml.ts"
   },
   "dependencies": {
     "@expo-google-fonts/dancing-script": "^0.4.2",

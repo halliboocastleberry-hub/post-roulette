@@ -7,7 +7,7 @@ import { encodeFrames, renderer } from '../video/renderer';
 import * as Sharing from 'expo-sharing';
 import * as Clipboard from 'expo-clipboard';
 import { FlipType, ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import { looks, newLayer, type OverlayLayer, type PostDraft } from '../models';
+import { looks, newLayer, type Moment, type OverlayLayer, type PostDraft } from '../models';
 import { keepExport, keepImage } from '../storage/projects';
 import { PostCanvas } from './PostCanvas';
 import { Button, Chip, Control } from './controls';
@@ -17,7 +17,7 @@ import { useReducedMotion } from './useReducedMotion';
 type Tool = 'Type' | 'Effects' | 'Looks' | 'Frame' | 'Motion' | 'Clips' | 'Layers' | 'Caption';
 const colors = ['#ffffff','#111111','#c5ff63','#dfb8ed','#f8dac3','#f5b94d','#ff907c','#79c8f8'];
 
-export function Editor({ initial, onClose, onSave }: { initial: PostDraft; onClose: () => void; onSave: (draft: PostDraft) => Promise<void> }) {
+export function Editor({ initial, onClose, onSave, onOpenStudio }: { initial: PostDraft; onClose: () => void; onSave: (draft: PostDraft) => Promise<void>; onOpenStudio?: (moments: Moment[]) => void }) {
   const [draft, setDraft] = useState(initial), current = useRef(initial);
   const [tool, setTool] = useState<Tool>('Type');
   const [selected, setSelected] = useState(initial.layers[0]?.id ?? '');
@@ -126,7 +126,8 @@ export function Editor({ initial, onClose, onSave }: { initial: PostDraft; onClo
   return <SafeAreaView style={s.screen}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
     <View style={s.top}><Pressable accessibilityRole="button" accessibilityLabel="Close editor" onPress={close} style={s.icon}><Ionicons name="close" size={25} color={t.text} /></Pressable>
       <View><Text style={s.eyebrow}>POST ROULETTE</Text><Text style={s.heading}>Your creative studio.</Text></View>
-      <Pressable accessibilityRole="button" disabled={busy} onPress={save} style={s.icon}><Ionicons name="bookmark-outline" size={24} color={t.lime} /></Pressable></View>
+      <View style={{ flexDirection: 'row' }}>{onOpenStudio && <Pressable accessibilityRole="button" accessibilityLabel="Open in the full editor" disabled={busy} onPress={() => onOpenStudio(current.current.moments?.length ? current.current.moments : [current.current.moment])} style={s.icon}><Ionicons name="film-outline" size={24} color={t.text} /></Pressable>}
+      <Pressable accessibilityRole="button" disabled={busy} onPress={save} style={s.icon}><Ionicons name="bookmark-outline" size={24} color={t.lime} /></Pressable></View></View>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 24 }}>
       <View style={s.canvasArea}><PostCanvas ref={canvas} draft={draft} width={width} height={height} selected={selected} editing={!exporting && !playing} playing={playing} frameTime={frameTime}
         onSelect={setSelected} onLayerMove={(id, x, y) => changeLayer({ x, y }, id)} onImageMove={change} /></View>

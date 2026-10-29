@@ -20,6 +20,7 @@ import { RemindersScreen } from './src/components/RemindersScreen';
 import { Button } from './src/components/controls';
 import { theme as t } from './src/components/theme';
 import { RouletteHome } from './src/components/RouletteHome';
+import { StudioScreen } from './src/studio/StudioScreen';
 
 export default function App() {
   const [fonts, fontError] = useFonts({ Inter_300Light, Inter_400Regular, Inter_700Bold, Inter_300Light_Italic, Inter_400Regular_Italic, Inter_700Bold_Italic,
@@ -34,6 +35,8 @@ function Workspace() {
   const [ready, setReady] = useState(false), [loadError, setLoadError] = useState(''), [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<'create' | 'templates' | 'drafts' | 'reminders'>('create');
   const [editor, setEditor] = useState<PostDraft | null>(null), [selected, setSelected] = useState(0);
+  // The full timeline editor, opened empty or with the photos from a spin or draft.
+  const [studio, setStudio] = useState<Moment[] | null>(null);
   const [status, setStatus] = useState<ReminderStatus | null>(null), [notice, setNotice] = useState('');
   const deck = useRef<DeckHandle>(null), importingShared = useRef(false);
   const incoming = Sharing.useIncomingShare();
@@ -131,7 +134,8 @@ function Workspace() {
     setBusy(true); try { setStatus(await action()); } catch (error) { Alert.alert('Reminders were not updated', String(error)); } finally { setBusy(false); }
   }
   if (loadError) return <SafeAreaView style={s.loading}><Text style={s.title}>Your saved work needs attention.</Text><Text style={s.small}>{loadError}</Text><Text style={s.small}>Existing projects have not been reset.</Text></SafeAreaView>;
-  if (editor) return <Editor key={editor.id} initial={editor} onClose={() => setEditor(null)} onSave={saveDraft} />;
+  if (studio) return <StudioScreen moments={studio} onClose={() => setStudio(null)} />;
+  if (editor) return <Editor key={editor.id} initial={editor} onClose={() => setEditor(null)} onSave={saveDraft} onOpenStudio={moments => { setEditor(null); setStudio(moments); }} />;
   return <SafeAreaView style={s.screen} edges={['left','right','bottom']}>
     {(tab === 'create'||tab==='templates') && <RouletteHome moments={projects.moments} onImport={()=>void importPhotos()} onEdit={setEditor} onKeep={saveDraft} busy={busy||!ready} templates={tab==='templates'} />}
     {tab === 'drafts' && <ScrollView contentContainerStyle={s.intro}><Text style={s.kicker}>PICK UP WHERE YOU LEFT OFF</Text><Text style={s.title}>Your creative space.</Text>
@@ -142,7 +146,7 @@ function Workspace() {
     </ScrollView>}
     {tab === 'reminders' && <RemindersScreen status={status} busy={busy} onChange={(patch, ask) => void reminderTask(() => changeReminders(patch, ask))} onSnooze={() => void reminderTask(snoozeReminder)} onDone={() => void reminderTask(doneForToday)} />}
     {notice ? <Pressable onPress={() => setNotice('')} style={s.notice}><Text accessibilityLiveRegion="polite" style={{ color: t.text, fontSize: 12 }}>{notice}</Text></Pressable> : null}
-    <View style={s.nav}>{(['create','templates','drafts','reminders'] as const).map(name => <Pressable key={name} accessibilityRole="tab" accessibilityState={{ selected: tab === name }} accessibilityLabel={name} onPress={() => setTab(name)} style={s.navItem}><Ionicons name={name === 'create' ? 'shuffle' : name==='templates'?'albums-outline':name === 'drafts' ? 'layers-outline' : 'notifications-outline'} size={23} color={tab === name ? t.lime : t.muted} /><Text style={{ color: tab === name ? t.lime : t.muted, fontSize: 11 }}>{name === 'create' ? 'Spin' : name==='templates'?'Templates':name === 'drafts' ? 'Drafts' : 'Reminders'}</Text></Pressable>)}</View>
+    <View style={s.nav}>{(['create','editor','templates','drafts','reminders'] as const).map(name => name === 'editor' ? <Pressable key="editor" accessibilityRole="button" accessibilityLabel="Open the full editor" onPress={() => setStudio([])} style={s.navItem}><Ionicons name="film-outline" size={23} color={t.muted} /><Text style={{ color: t.muted, fontSize: 11 }}>Editor</Text></Pressable> : <Pressable key={name} accessibilityRole="tab" accessibilityState={{ selected: tab === name }} accessibilityLabel={name} onPress={() => setTab(name)} style={s.navItem}><Ionicons name={name === 'create' ? 'shuffle' : name==='templates'?'albums-outline':name === 'drafts' ? 'layers-outline' : 'notifications-outline'} size={23} color={tab === name ? t.lime : t.muted} /><Text style={{ color: tab === name ? t.lime : t.muted, fontSize: 11 }}>{name === 'create' ? 'Spin' : name==='templates'?'Templates':name === 'drafts' ? 'Drafts' : 'Reminders'}</Text></Pressable>)}</View>
   </SafeAreaView>;
 }
 

@@ -31,6 +31,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .icon-btn.sm{width:36px;height:36px}
 .icon-btn.sm svg{width:19px;height:19px}
 .pill{height:32px;padding:0 12px;border-radius:20px;border:1px solid #ffffff2a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.savebtn{height:36px;padding:0 10px;border-radius:10px;border:1px solid #ffffff2a;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-right:6px}
+.savebtn svg{width:16px;height:16px}
+.savebtn[data-state=saved]{color:var(--lime);border-color:#c5ff6355}
+.resume{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;padding:9px 14px;border-radius:20px;background:var(--lime);color:#14200b;font-size:12px;font-weight:700;box-shadow:0 8px 30px #0008;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .export{height:36px;padding:0 16px;border-radius:10px;background:var(--lime);color:#14200b;font-weight:800;font-size:13px;box-shadow:0 0 24px #c5ff6333}
 
 .preview{position:relative;flex:1;min-height:0;overflow:hidden}

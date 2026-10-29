@@ -21,6 +21,21 @@ The iPhone app is the primary product. The hosted web studio is its testable bro
 - Expo Apple autolinking resolves PostRouletteRendererModule and its podspec.
 - Swift compilation, MP4 encoding on a phone, photo permissions, share extension behavior, and notifications have NOT been verified on an iPhone. No signed .ipa or TestFlight build exists from this environment.
 
+## Full editor (added October 28, 2026)
+
+The **Editor** tab (and the film button in the post editor) opens the same timeline editor as the website: photos and videos, trim/split/speed, original sound, voiceover, music with a rights check, text, stickers, filters, effects, transitions, 34 looks, 9:16/4:5/1:1/16:9, drafts and export. It runs in a web view from `src/studio/editorHtml.ts`, a single file generated from the website source with `npm run build:editor`. Finished videos and frames come back to the app, which saves them to Photos or opens the share sheet (`src/studio/bridge.ts`).
+
+One extra package is needed before running: `npx expo install react-native-webview` (it picks the version that matches this Expo SDK and updates the lockfile). It is included in Expo Go, so the editor can be tried on an iPhone without an Apple Developer account:
+
+```bash
+npm ci
+npx expo install react-native-webview
+TZ=America/New_York npm test
+npx expo start        # scan the QR code with the Expo Go app on the iPhone
+```
+
+Not yet verified on an iPhone: video export inside the web view (uses Safari's MediaRecorder), microphone voiceovers, saving to Photos, and very long videos (exports pass through the app in 512 KB parts held in memory; long vlogs should move to a native exporter next). The original Swift MP4 exporter is unchanged and still needs a custom native build.
+
 ## Run and build
 
 Requires Node and npm. Install the exact lockfile dependencies:
