@@ -11,7 +11,10 @@ function cover(ctx,item,progress,motion,settings,w,h){
   const scale=Math.max(w/iw,h/ih)*push*(settings?.zoom||1),dw=iw*scale,dh=ih*scale;
   const dx=(w-dw)/2+(settings?.panX||0)*(dw-w)/2+(motion==='pan'?(progress-.5)*(dw-w)*.8:0);
   const dy=(h-dh)/2+(settings?.panY||0)*(dh-h)/2;
-  ctx.save();ctx.translate(w/2,h/2);if(settings?.flip)ctx.scale(-1,1);ctx.rotate((settings?.rotation||0)*Math.PI/180);ctx.drawImage(el,dx-w/2,dy-h/2,dw,dh);ctx.restore();
+  ctx.save();
+  // Per-clip colour filter from the editor (CSS filter functions only).
+  if(typeof settings?.filter==='string'&&/^[a-z0-9().%\s-]+$/i.test(settings.filter)&&settings.filter.trim())ctx.filter=((ctx.filter&&ctx.filter!=='none')?ctx.filter+' ':'')+settings.filter;
+  ctx.translate(w/2,h/2);if(settings?.flip)ctx.scale(-1,1);ctx.rotate((settings?.rotation||0)*Math.PI/180);ctx.drawImage(el,dx-w/2,dy-h/2,dw,dh);ctx.restore();
 }
 
 function composition(ctx,post,media,scene,w,h){

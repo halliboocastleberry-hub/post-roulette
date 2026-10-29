@@ -24,3 +24,15 @@ The browser studio imports selected photos/video clips, creates a styled post on
 - Native: TypeScript passes, 16 tests pass, iOS JS bundle exports, and the local encoder is discovered by Apple autolinking.
 - Browser UI: a batch containing three valid photos and one invalid file preserved the three valid imports; a three-photo draft saved, survived reload, and reopened for editing; the MP4 export decoded in the browser at 1080 × 1920 with no media error (approximately 12 seconds).
 - Native Swift compilation, Apple signing, installation, and physical iPhone verification remain outstanding. This repository does not contain an installable App Store product.
+
+## Timeline editor — October 28, 2026 (unpublished)
+
+`web/editor.html` (`editor.js`, `editor.css`) is a phone-first timeline editor linked from the studio as **Full editor**. It uses the same post format, `drawPost()` renderer, 24 templates and device storage as the studio.
+
+- Full-screen preview with a finger-scroll timeline and centre playhead; pinch or buttons zoom the timeline.
+- Clips: add photos/videos, trim by dragging edges (video trims its start), split at the playhead, speed 0.25–4× for video, duplicate, replace, reorder, delete, per-clip frame (drag/pinch zoom, rotate, mirror), per-clip filters, per-cut transitions.
+- Text and stickers as timeline bars: drag on the preview to place, pinch or corner handle to resize/rotate, fonts, weights, italic, colours, finishes, spacing, line height, opacity, entrance animation, split.
+- Effects bar with start/end and strength; Looks swap the whole style while keeping clips, order and timing; 9:16, 4:5 and 1:1; caption with copy; undo/redo; drafts shared with the studio; silent MP4/WebM export and still frames.
+- `roulette-render.mjs` gained one additive line: an optional per-clip `filter` (CSS filter functions only).
+
+Checked in headless Chromium at 390, 820 and 1280 px: split/undo/redo, text, looks, a generated WebM clip imported, set to 2×, trimmed, played and exported as 1080×1920 MP4; no page errors. Not checked on a physical iPhone or in Safari.
