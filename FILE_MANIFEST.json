@@ -1,0 +1,895 @@
+{
+  "hash": "sha256",
+  "files": [
+    {
+      "path": "00_START_HERE.md",
+      "size_bytes": 1223,
+      "sha256": "83acb0e4cac7d75a31489dd3af76b07c375f1a380490bd10f1854467483475f3"
+    },
+    {
+      "path": "01_POST_ROULETTE_HANDOFF.md",
+      "size_bytes": 32749,
+      "sha256": "54d648658d2f81d90152ffea052370fbc15eacfee5be328b045f0c99b887e00e"
+    },
+    {
+      "path": "02_WEBSITE_AUTHORED_CODE.md",
+      "size_bytes": 307168,
+      "sha256": "431acad4d0406fd477f6787c1bc2b51f0977f6a627ffac5fccaf7decd6ef7302"
+    },
+    {
+      "path": "03_IPHONE_APP_AUTHORED_CODE.md",
+      "size_bytes": 126640,
+      "sha256": "af06ad58903c103761e7f1416516f77d348964149fe2ffbfe704cbc50a0eefad"
+    },
+    {
+      "path": "04_UNPUBLISHED_WEB_AUTHORED_CODE.md",
+      "size_bytes": 311522,
+      "sha256": "4a3d36ab118ae5a6d76fb3e3dfc1678abd9ef3950cbfee0739c297a5888e87db"
+    },
+    {
+      "path": "05_UNPUBLISHED_WEB_VS_V15.patch",
+      "size_bytes": 53920,
+      "sha256": "e7bba1580838eca175193c8f5fb124b8c82a31e6a1b438b667ac1b561098fe42"
+    },
+    {
+      "path": "06_VERIFICATION_AND_PROVENANCE.json",
+      "size_bytes": 2857,
+      "sha256": "50d4623f62039b19097640a1432a64c634349a96ecb98bc5a826866530895ec8"
+    },
+    {
+      "path": "07_TEMPLATE_CATALOG.json",
+      "size_bytes": 13159,
+      "sha256": "a618877c45f16cdf2595d6ed7698dec1c1d98e04c6238e7a835256f3f505c19e"
+    },
+    {
+      "path": "08_NATIVE_RECOVERY_VS_V15.patch",
+      "size_bytes": 11596,
+      "sha256": "dd3ed0780383c116509c2734660651f712053984cd169cd368ac7be25dccde7c"
+    },
+    {
+      "path": "iphone-app-recovered-v1/.gitignore",
+      "size_bytes": 89,
+      "sha256": "47d7984776ce3b9bef4352e7144eed991dc9384eda4c0fbd702b066c02c050a4"
+    },
+    {
+      "path": "iphone-app-recovered-v1/App.tsx",
+      "size_bytes": 13574,
+      "sha256": "c106e0cfea4b63589682bdb74b54b6201a1449074ad5066a5ef11a54962ac9ff"
+    },
+    {
+      "path": "iphone-app-recovered-v1/README.md",
+      "size_bytes": 3776,
+      "sha256": "906370684c15a2fd04cf7c0134c804c50fa6f513fae6963247c00d1be2ff1ed7"
+    },
+    {
+      "path": "iphone-app-recovered-v1/app.json",
+      "size_bytes": 1797,
+      "sha256": "c7810aa6710fefdb856785426b34b46c7381ace0a5253ab0fd161f8d3754fafa"
+    },
+    {
+      "path": "iphone-app-recovered-v1/assets/template-neon.jpg",
+      "size_bytes": 285375,
+      "sha256": "202eb18f22da234fbc6e7070161e32142b1d87e427e85797132983dce670cce4"
+    },
+    {
+      "path": "iphone-app-recovered-v1/docs/APP_REQUIREMENTS.md",
+      "size_bytes": 1404,
+      "sha256": "32bead7d8ce12fde425b63ef2d734e08d5f173835a32738829a86f49fee6476a"
+    },
+    {
+      "path": "iphone-app-recovered-v1/docs/RECOVERY_2026-10-26.md",
+      "size_bytes": 3418,
+      "sha256": "2a772c2518a14feec95d42eac7444a8169c7cae4d25bf76e5c0b471ab7e8424e"
+    },
+    {
+      "path": "iphone-app-recovered-v1/eas.json",
+      "size_bytes": 236,
+      "sha256": "5d385b613b8bef25a1653efcbd135254a57825f134e28dd08bce24051e8244c3"
+    },
+    {
+      "path": "iphone-app-recovered-v1/index.ts",
+      "size_bytes": 99,
+      "sha256": "af10e01cf5fa6d399a83829926cc80d935c1dca8fb01313ab7cb54aab84c028b"
+    },
+    {
+      "path": "iphone-app-recovered-v1/modules/post-roulette-renderer/expo-module.config.json",
+      "size_bytes": 75,
+      "sha256": "71f2df81e995fc0fc67114150505f34ed63f440ae4e5d962bc3885cb3556a770"
+    },
+    {
+      "path": "iphone-app-recovered-v1/modules/post-roulette-renderer/index.ts",
+      "size_bytes": 57,
+      "sha256": "8269dd22118d368f60b7d15a595c98ee7ee4d643c05ab3dd4670c55bac34cd70"
+    },
+    {
+      "path": "iphone-app-recovered-v1/modules/post-roulette-renderer/ios/PostRouletteRenderer.podspec",
+      "size_bytes": 668,
+      "sha256": "27efa98557643af3bfa08fb6bd237729cb2fbb910df39427aa8cff57bdd02338"
+    },
+    {
+      "path": "iphone-app-recovered-v1/modules/post-roulette-renderer/ios/PostRouletteRendererModule.swift",
+      "size_bytes": 6880,
+      "sha256": "fbfe2dad63178be64d35ac0df5c88f0697b091c97c802e3e523bdd113e914aaf"
+    },
+    {
+      "path": "iphone-app-recovered-v1/modules/post-roulette-renderer/package.json",
+      "size_bytes": 117,
+      "sha256": "e8e9f80b7ce2f4ad43852379145b898fd86252448085f7a4ae7b9f32136534e2"
+    },
+    {
+      "path": "iphone-app-recovered-v1/package-lock.json",
+      "size_bytes": 242181,
+      "sha256": "6288e8042a0ca9cee04c478d73351fcd8efabf35dcecf75d585d1340b3514d08"
+    },
+    {
+      "path": "iphone-app-recovered-v1/package.json",
+      "size_bytes": 1486,
+      "sha256": "35b8a2e8f97e7fa4ad6e56e57e9983791ccc90d12e2da25ff31f384d91d18d41"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/CardDeck.tsx",
+      "size_bytes": 5641,
+      "sha256": "495a241523e19729518845615f2cc94c4b0634a7d432f392f0b56942bf2136ed"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/Editor.tsx",
+      "size_bytes": 21097,
+      "sha256": "52eac7a52a874ed104045887a71ee3ca1339d48c13abcae9d96879c17eb6c659"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/PostCanvas.tsx",
+      "size_bytes": 10596,
+      "sha256": "dadce706fe2dc515700bf767de507af7c63fa5535335dc21b2c619864a4ab927"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/RemindersScreen.tsx",
+      "size_bytes": 5715,
+      "sha256": "67dad8cde7ff765ccba6f5f491dbd4accbd229be3f3f0ceba3ac83751fb25bb6"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/RouletteHome.tsx",
+      "size_bytes": 14627,
+      "sha256": "dcfed143d14639924a20d55d14337a2a1593b065371a03febad780793ff5a86f"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/controls.tsx",
+      "size_bytes": 2753,
+      "sha256": "74e4a1721ef7bcbae0a0cfa67e3754f1ff18b8dcb1ae0322393c3c14262412d6"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/theme.ts",
+      "size_bytes": 1125,
+      "sha256": "23ee744b0eeedce4edb26a1e08166db85335e31058e4587b45f5fd95f6b16127"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/components/useReducedMotion.ts",
+      "size_bytes": 470,
+      "sha256": "c4852cc99403e6aa4d692b461eeba0c1c6c6c5849e21ce1f28cd3c94f6d920e5"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/models.ts",
+      "size_bytes": 2836,
+      "sha256": "06b7bfd02a302838f0e6af687c23780f12638349d2ea3cb49f4390cdd8f6ba19"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/photos/createPost.ts",
+      "size_bytes": 1871,
+      "sha256": "520104f044a5a0f56093614795861adc25acf01d6eb9b3fb548d69450522a7ee"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/photos/library.ts",
+      "size_bytes": 2432,
+      "sha256": "0aaabae1734680b1672e68881642cecc8420a049b1cf8b442a843eb377d41196"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/photos/shuffle.ts",
+      "size_bytes": 1165,
+      "sha256": "c7d8a0a92c51ee2f72cd80b28f9dcc53030b01e61bd89702a21c018a0ce77453"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/reminders/planner.ts",
+      "size_bytes": 4391,
+      "sha256": "eb90aad38cc721090e57efa2e8812a6fb8d92ac58404c17c409679f2b5b41c25"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/reminders/responses.ts",
+      "size_bytes": 1207,
+      "sha256": "23e88517e6e193026ff68bb59408b809880b13b4207a3010aaa5fc188e205dcc"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/reminders/service.ts",
+      "size_bytes": 5774,
+      "sha256": "c0ca028c6dada1a18fe7493fcc06f6ca93c47a5338ac49108da86a0978af6de0"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/storage/projects.ts",
+      "size_bytes": 1808,
+      "sha256": "df8afb074d5eddc709e261eeffb551de8a810aabebcf69f77619d0a6ac9d9838"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/video/renderer.ts",
+      "size_bytes": 502,
+      "sha256": "c843b7b083e64b6ea527c08152d5f22ee9edd614e5f2aa321fda30513d47ab3f"
+    },
+    {
+      "path": "iphone-app-recovered-v1/src/video/timeline.ts",
+      "size_bytes": 504,
+      "sha256": "0f24196108d9c1a71a929ea81166492f77de7c012e8645afd896d4c1411440d6"
+    },
+    {
+      "path": "iphone-app-recovered-v1/tests/reminders.test.ts",
+      "size_bytes": 4754,
+      "sha256": "513b33a1f2b27cc1b291178beb9a810cd1b7bcc44984f450135930173f9a5349"
+    },
+    {
+      "path": "iphone-app-recovered-v1/tests/shuffle.test.ts",
+      "size_bytes": 917,
+      "sha256": "6ee93a37211c26d5b899af61f5ce57a854884252d5fa84d92c4a7675e2c95d8a"
+    },
+    {
+      "path": "iphone-app-recovered-v1/tests/timeline.test.ts",
+      "size_bytes": 561,
+      "sha256": "540e52d94147a672bf470b7a8f1650151136df6e0bf0ad86e54e31c2b3698ba2"
+    },
+    {
+      "path": "iphone-app-recovered-v1/tsconfig.json",
+      "size_bytes": 283,
+      "sha256": "a96873d0240b342d64c7f21ac2394014894d09a8df54f40622611f18d32eca6a"
+    },
+    {
+      "path": "website-published-v15/.gitignore",
+      "size_bytes": 73,
+      "sha256": "bc81f5d1ba6204b62ea1717d832fe982936d279a25d5cbe53467154cabac3d3c"
+    },
+    {
+      "path": "website-published-v15/.openai/hosting.json",
+      "size_bytes": 81,
+      "sha256": "082f3f9055962be6e90ebd3c30d2276b6e2bb996aeea3682b8d7d4ab210d546d"
+    },
+    {
+      "path": "website-published-v15/README.md",
+      "size_bytes": 3304,
+      "sha256": "507a24aa26ce2e9ded4dba8c849388bac9fe367bbd22140e3598447101e03217"
+    },
+    {
+      "path": "website-published-v15/dist/.openai/hosting.json",
+      "size_bytes": 81,
+      "sha256": "082f3f9055962be6e90ebd3c30d2276b6e2bb996aeea3682b8d7d4ab210d546d"
+    },
+    {
+      "path": "website-published-v15/dist/server/index.js",
+      "size_bytes": 3269217,
+      "sha256": "687167170ff30ae183539e04be1a117f1e523c03079f6d3dfc5181a95652c9ab"
+    },
+    {
+      "path": "website-published-v15/native/.gitignore",
+      "size_bytes": 87,
+      "sha256": "512c229deb2d143fb04723be773637072116af7d61ec2b470543305f0df9a666"
+    },
+    {
+      "path": "website-published-v15/native/App.tsx",
+      "size_bytes": 13574,
+      "sha256": "c106e0cfea4b63589682bdb74b54b6201a1449074ad5066a5ef11a54962ac9ff"
+    },
+    {
+      "path": "website-published-v15/native/README.md",
+      "size_bytes": 3776,
+      "sha256": "906370684c15a2fd04cf7c0134c804c50fa6f513fae6963247c00d1be2ff1ed7"
+    },
+    {
+      "path": "website-published-v15/native/app.json",
+      "size_bytes": 1797,
+      "sha256": "c7810aa6710fefdb856785426b34b46c7381ace0a5253ab0fd161f8d3754fafa"
+    },
+    {
+      "path": "website-published-v15/native/assets/template-neon.jpg",
+      "size_bytes": 285375,
+      "sha256": "202eb18f22da234fbc6e7070161e32142b1d87e427e85797132983dce670cce4"
+    },
+    {
+      "path": "website-published-v15/native/docs/APP_REQUIREMENTS.md",
+      "size_bytes": 1404,
+      "sha256": "32bead7d8ce12fde425b63ef2d734e08d5f173835a32738829a86f49fee6476a"
+    },
+    {
+      "path": "website-published-v15/native/eas.json",
+      "size_bytes": 236,
+      "sha256": "5d385b613b8bef25a1653efcbd135254a57825f134e28dd08bce24051e8244c3"
+    },
+    {
+      "path": "website-published-v15/native/index.ts",
+      "size_bytes": 99,
+      "sha256": "af10e01cf5fa6d399a83829926cc80d935c1dca8fb01313ab7cb54aab84c028b"
+    },
+    {
+      "path": "website-published-v15/native/modules/post-roulette-renderer/expo-module.config.json",
+      "size_bytes": 75,
+      "sha256": "71f2df81e995fc0fc67114150505f34ed63f440ae4e5d962bc3885cb3556a770"
+    },
+    {
+      "path": "website-published-v15/native/modules/post-roulette-renderer/index.ts",
+      "size_bytes": 57,
+      "sha256": "8269dd22118d368f60b7d15a595c98ee7ee4d643c05ab3dd4670c55bac34cd70"
+    },
+    {
+      "path": "website-published-v15/native/modules/post-roulette-renderer/package.json",
+      "size_bytes": 117,
+      "sha256": "e8e9f80b7ce2f4ad43852379145b898fd86252448085f7a4ae7b9f32136534e2"
+    },
+    {
+      "path": "website-published-v15/native/package-lock.json",
+      "size_bytes": 242181,
+      "sha256": "6288e8042a0ca9cee04c478d73351fcd8efabf35dcecf75d585d1340b3514d08"
+    },
+    {
+      "path": "website-published-v15/native/package.json",
+      "size_bytes": 1486,
+      "sha256": "35b8a2e8f97e7fa4ad6e56e57e9983791ccc90d12e2da25ff31f384d91d18d41"
+    },
+    {
+      "path": "website-published-v15/native/src/components/CardDeck.tsx",
+      "size_bytes": 5641,
+      "sha256": "495a241523e19729518845615f2cc94c4b0634a7d432f392f0b56942bf2136ed"
+    },
+    {
+      "path": "website-published-v15/native/src/components/Editor.tsx",
+      "size_bytes": 21097,
+      "sha256": "52eac7a52a874ed104045887a71ee3ca1339d48c13abcae9d96879c17eb6c659"
+    },
+    {
+      "path": "website-published-v15/native/src/components/PostCanvas.tsx",
+      "size_bytes": 10596,
+      "sha256": "dadce706fe2dc515700bf767de507af7c63fa5535335dc21b2c619864a4ab927"
+    },
+    {
+      "path": "website-published-v15/native/src/components/RemindersScreen.tsx",
+      "size_bytes": 5715,
+      "sha256": "67dad8cde7ff765ccba6f5f491dbd4accbd229be3f3f0ceba3ac83751fb25bb6"
+    },
+    {
+      "path": "website-published-v15/native/src/components/RouletteHome.tsx",
+      "size_bytes": 14627,
+      "sha256": "dcfed143d14639924a20d55d14337a2a1593b065371a03febad780793ff5a86f"
+    },
+    {
+      "path": "website-published-v15/native/src/components/controls.tsx",
+      "size_bytes": 2753,
+      "sha256": "74e4a1721ef7bcbae0a0cfa67e3754f1ff18b8dcb1ae0322393c3c14262412d6"
+    },
+    {
+      "path": "website-published-v15/native/src/components/theme.ts",
+      "size_bytes": 1125,
+      "sha256": "23ee744b0eeedce4edb26a1e08166db85335e31058e4587b45f5fd95f6b16127"
+    },
+    {
+      "path": "website-published-v15/native/src/components/useReducedMotion.ts",
+      "size_bytes": 470,
+      "sha256": "c4852cc99403e6aa4d692b461eeba0c1c6c6c5849e21ce1f28cd3c94f6d920e5"
+    },
+    {
+      "path": "website-published-v15/native/src/models.ts",
+      "size_bytes": 2836,
+      "sha256": "06b7bfd02a302838f0e6af687c23780f12638349d2ea3cb49f4390cdd8f6ba19"
+    },
+    {
+      "path": "website-published-v15/native/src/photos/createPost.ts",
+      "size_bytes": 1871,
+      "sha256": "520104f044a5a0f56093614795861adc25acf01d6eb9b3fb548d69450522a7ee"
+    },
+    {
+      "path": "website-published-v15/native/src/photos/library.ts",
+      "size_bytes": 2432,
+      "sha256": "0aaabae1734680b1672e68881642cecc8420a049b1cf8b442a843eb377d41196"
+    },
+    {
+      "path": "website-published-v15/native/src/photos/shuffle.ts",
+      "size_bytes": 1165,
+      "sha256": "c7d8a0a92c51ee2f72cd80b28f9dcc53030b01e61bd89702a21c018a0ce77453"
+    },
+    {
+      "path": "website-published-v15/native/src/reminders/planner.ts",
+      "size_bytes": 4391,
+      "sha256": "eb90aad38cc721090e57efa2e8812a6fb8d92ac58404c17c409679f2b5b41c25"
+    },
+    {
+      "path": "website-published-v15/native/src/reminders/responses.ts",
+      "size_bytes": 1207,
+      "sha256": "23e88517e6e193026ff68bb59408b809880b13b4207a3010aaa5fc188e205dcc"
+    },
+    {
+      "path": "website-published-v15/native/src/reminders/service.ts",
+      "size_bytes": 5774,
+      "sha256": "c0ca028c6dada1a18fe7493fcc06f6ca93c47a5338ac49108da86a0978af6de0"
+    },
+    {
+      "path": "website-published-v15/native/src/storage/projects.ts",
+      "size_bytes": 1808,
+      "sha256": "df8afb074d5eddc709e261eeffb551de8a810aabebcf69f77619d0a6ac9d9838"
+    },
+    {
+      "path": "website-published-v15/native/src/video/renderer.ts",
+      "size_bytes": 502,
+      "sha256": "c843b7b083e64b6ea527c08152d5f22ee9edd614e5f2aa321fda30513d47ab3f"
+    },
+    {
+      "path": "website-published-v15/native/src/video/timeline.ts",
+      "size_bytes": 504,
+      "sha256": "0f24196108d9c1a71a929ea81166492f77de7c012e8645afd896d4c1411440d6"
+    },
+    {
+      "path": "website-published-v15/native/tests/reminders.test.ts",
+      "size_bytes": 4754,
+      "sha256": "513b33a1f2b27cc1b291178beb9a810cd1b7bcc44984f450135930173f9a5349"
+    },
+    {
+      "path": "website-published-v15/native/tests/shuffle.test.ts",
+      "size_bytes": 917,
+      "sha256": "6ee93a37211c26d5b899af61f5ce57a854884252d5fa84d92c4a7675e2c95d8a"
+    },
+    {
+      "path": "website-published-v15/native/tests/timeline.test.ts",
+      "size_bytes": 561,
+      "sha256": "540e52d94147a672bf470b7a8f1650151136df6e0bf0ad86e54e31c2b3698ba2"
+    },
+    {
+      "path": "website-published-v15/native/tsconfig.json",
+      "size_bytes": 283,
+      "sha256": "a96873d0240b342d64c7f21ac2394014894d09a8df54f40622611f18d32eca6a"
+    },
+    {
+      "path": "website-published-v15/package.json",
+      "size_bytes": 231,
+      "sha256": "caefd86691209ec50c610eb3a5d95a88a744ccf6ac05a9637fc5c7c855dfc743"
+    },
+    {
+      "path": "website-published-v15/scripts/build.sh",
+      "size_bytes": 366,
+      "sha256": "76bddebeb2accb38b37de0673778d7bf3119bc7da7ed5ae4c1d4c9884969848f"
+    },
+    {
+      "path": "website-published-v15/scripts/compile-worker.mjs",
+      "size_bytes": 1248,
+      "sha256": "f484b8cfa8d775f7e9cbbaebbc169b4824e048021862a87568630bf4a9b982ee"
+    },
+    {
+      "path": "website-published-v15/scripts/preview.mjs",
+      "size_bytes": 1539,
+      "sha256": "f5fad0dff8bce5aecf4e73a54b00015c93da33cfe840a31465228982a981553f"
+    },
+    {
+      "path": "website-published-v15/scripts/validate-artifact.mjs",
+      "size_bytes": 2158,
+      "sha256": "67ad559de32b3b2513acbfbcf8203a55e38a177dbd564afe82078b55e68f785b"
+    },
+    {
+      "path": "website-published-v15/tests/creator.test.mjs",
+      "size_bytes": 5116,
+      "sha256": "082d5527ef049a03d17ec32d28b3aa1f960879cb105f2bfa82409a6ed050d993"
+    },
+    {
+      "path": "website-published-v15/tests/roulette.test.mjs",
+      "size_bytes": 2713,
+      "sha256": "bafb1e8d734734bb0319cadd5f8dfa6e6b9e7e48d8f1649e2c452244fa0cd6bb"
+    },
+    {
+      "path": "website-published-v15/web/app-icon.svg",
+      "size_bytes": 467,
+      "sha256": "a864fefec76ae2f9105a3bac9f7b4a8495e09d588d3e385de615831660ea29e7"
+    },
+    {
+      "path": "website-published-v15/web/app.js",
+      "size_bytes": 38548,
+      "sha256": "4d95e098682fdee23280f8570118dd362d5d728f3297ff734c6044052544f077"
+    },
+    {
+      "path": "website-published-v15/web/classic.html",
+      "size_bytes": 26330,
+      "sha256": "048f1376aafd521afa6a9b445ab816c0a07073619313e197bbdae1b00fdf319c"
+    },
+    {
+      "path": "website-published-v15/web/index.html",
+      "size_bytes": 16255,
+      "sha256": "6498d2e25b3e356f7422dc4a5fb2892802c106e1fc4e40d7c3bd921629ae7eff"
+    },
+    {
+      "path": "website-published-v15/web/manifest.webmanifest",
+      "size_bytes": 245,
+      "sha256": "93548ec622c53182004de2433327aeecdc03d4c048b4b7d97186795dfeab44b4"
+    },
+    {
+      "path": "website-published-v15/web/media/arcade.jpg",
+      "size_bytes": 317050,
+      "sha256": "df449d135d00b641119b52306c39595858d1baf1a755c41f4d8f906c28ddf5e4"
+    },
+    {
+      "path": "website-published-v15/web/media/city.jpg",
+      "size_bytes": 212409,
+      "sha256": "1bceabdf4eee68a26fb4590b4ffa757f678457ae9e24442584b61bfd150b452b"
+    },
+    {
+      "path": "website-published-v15/web/media/editorial.ttf",
+      "size_bytes": 193380,
+      "sha256": "861f838d481d28cbbd4793e45dc02f01d04c81e06ed98ab2779ca152ace9f27b"
+    },
+    {
+      "path": "website-published-v15/web/media/inter-bold.ttf",
+      "size_bytes": 344072,
+      "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e"
+    },
+    {
+      "path": "website-published-v15/web/media/inter-light.ttf",
+      "size_bytes": 343320,
+      "sha256": "b5d77067f596f8869f856ce593975c870af67421c8ed3854e88a861a47f3f422"
+    },
+    {
+      "path": "website-published-v15/web/media/inter-regular.ttf",
+      "size_bytes": 342408,
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"
+    },
+    {
+      "path": "website-published-v15/web/media/mono.ttf",
+      "size_bytes": 98320,
+      "sha256": "508a2a382b46a55be24d9edb70ce7d59be695cd5808e641fda24c40864b0d5d2"
+    },
+    {
+      "path": "website-published-v15/web/media/neon.jpg",
+      "size_bytes": 285375,
+      "sha256": "202eb18f22da234fbc6e7070161e32142b1d87e427e85797132983dce670cce4"
+    },
+    {
+      "path": "website-published-v15/web/media/script.ttf",
+      "size_bytes": 81140,
+      "sha256": "9ef04a03a7e36872dbb179ed3fbb11fde004bd01e35416c3270023f7a91dd4f4"
+    },
+    {
+      "path": "website-published-v15/web/roulette-community.mjs",
+      "size_bytes": 11327,
+      "sha256": "89d6817704be996d59e02499b028589430da0af97dca8d0dc67bb2abd6286ab3"
+    },
+    {
+      "path": "website-published-v15/web/roulette-core.mjs",
+      "size_bytes": 15895,
+      "sha256": "d52f5de226a241b0168703b7f557c9908fe96437e957c3f0a1a0b015167726a6"
+    },
+    {
+      "path": "website-published-v15/web/roulette-media.mjs",
+      "size_bytes": 2492,
+      "sha256": "a5f87da0e3c611f52beb3242d82986a7232721265934641fdbd80f19057df111"
+    },
+    {
+      "path": "website-published-v15/web/roulette-render.mjs",
+      "size_bytes": 12793,
+      "sha256": "ed0c96260e56719f41f84d404ec4db0ecbfc9b30168d89e2486b530683502acf"
+    },
+    {
+      "path": "website-published-v15/web/roulette-store.mjs",
+      "size_bytes": 1947,
+      "sha256": "61e54c77a4fe77a7d86962d0396b5ec89e3e04fefb95e9af2faba2bfb38c1460"
+    },
+    {
+      "path": "website-published-v15/web/roulette.css",
+      "size_bytes": 26192,
+      "sha256": "3cc1702d9524c1d3bcd1f03295f1cc2fdc43cbc8f17c47b3845abe97e03793b7"
+    },
+    {
+      "path": "website-published-v15/web/roulette.html",
+      "size_bytes": 12476,
+      "sha256": "83677abe99146f1a84fc01bc52f948b437ff945addb1994df73f8bc3b5ce85fe"
+    },
+    {
+      "path": "website-published-v15/web/roulette.js",
+      "size_bytes": 39722,
+      "sha256": "720d0a6cd8b1594b21184acdc2145f11a4aa409ce84c69d165880370931c1ca1"
+    },
+    {
+      "path": "website-published-v15/web/studio.js",
+      "size_bytes": 27601,
+      "sha256": "c56dd69983bf4ae0d4d11282ca5d6eea0967ac746f3aa1b72622d8b1f5ce028a"
+    },
+    {
+      "path": "website-published-v15/web/style.css",
+      "size_bytes": 41815,
+      "sha256": "2fbb5f71309fcf93a888976058294e5697a772c99fcbfb6941d130937cde43f3"
+    },
+    {
+      "path": "website-published-v15/web/sw.js",
+      "size_bytes": 1202,
+      "sha256": "097ee4bcfd1cf710ab3522dd792615d136062cc63b71dcec5d648679fc8f0081"
+    },
+    {
+      "path": "website-published-v15/web/templates/announcement.svg",
+      "size_bytes": 670,
+      "sha256": "f96502ac0f604c0914a43601b14cd51c7feed38ebe9a18bf0c50b51b4633fc5b"
+    },
+    {
+      "path": "website-published-v15/web/templates/collage.svg",
+      "size_bytes": 975,
+      "sha256": "8f422fb30ad5b290cb9c35e8c475b2bec84837606bfeacb97c002d448cea011d"
+    },
+    {
+      "path": "website-published-v15/web/templates/cover.svg",
+      "size_bytes": 890,
+      "sha256": "d385a8131bf3e714829efe35f29fd5d522a81ffad7e681756def5b25aa0f95da"
+    },
+    {
+      "path": "website-published-v15/web/templates/editorial.svg",
+      "size_bytes": 867,
+      "sha256": "43c2b13062c7e4f6b540226bb87f0c2956cc7fa8d1ded4da5f389017dd5a77d8"
+    },
+    {
+      "path": "website-published-v15/web/templates/film.svg",
+      "size_bytes": 843,
+      "sha256": "49546f09b27663c45cd0e83b911f124578b490f3e7a5684e8ac0e6b1e30bbf3c"
+    },
+    {
+      "path": "website-published-v15/web/templates/product.svg",
+      "size_bytes": 1045,
+      "sha256": "141aef668ecd9abda682502138d053b3dfd4ed672e6181cc1bf6a24111404c5f"
+    },
+    {
+      "path": "website-published-v15/web/templates/quote.svg",
+      "size_bytes": 701,
+      "sha256": "6a7682c4fa2f238b24507c0c6b1c1a6ea0ee302aa2b367fc34fc05eec00700a9"
+    },
+    {
+      "path": "website-published-v15/web/templates/social.svg",
+      "size_bytes": 819,
+      "sha256": "2a15588078c05adc9f7524d9d945efc3b7f81312ad0614e40876a1fbb951ffb0"
+    },
+    {
+      "path": "website-published-v15/worker/handler.js",
+      "size_bytes": 842,
+      "sha256": "f8f0f3b4e72e7f9c50b4099b2f8a076c593a484a4bfc81f4ab438bd0a2fe192d"
+    },
+    {
+      "path": "website-published-v15/worker/index.js",
+      "size_bytes": 3269217,
+      "sha256": "687167170ff30ae183539e04be1a117f1e523c03079f6d3dfc5181a95652c9ab"
+    },
+    {
+      "path": "website-published-v15/worker/template-api.mjs",
+      "size_bytes": 5669,
+      "sha256": "c786a6ba2c22be19dddd54c96237e5e2fb6e52d2ff5cd79d3a93b9eeb0067be0"
+    },
+    {
+      "path": "website-unpublished-working-copy/.gitignore",
+      "size_bytes": 73,
+      "sha256": "bc81f5d1ba6204b62ea1717d832fe982936d279a25d5cbe53467154cabac3d3c"
+    },
+    {
+      "path": "website-unpublished-working-copy/.openai/hosting.json",
+      "size_bytes": 81,
+      "sha256": "082f3f9055962be6e90ebd3c30d2276b6e2bb996aeea3682b8d7d4ab210d546d"
+    },
+    {
+      "path": "website-unpublished-working-copy/README.md",
+      "size_bytes": 1804,
+      "sha256": "e995f955f6aa6f49a60142aa8b811ca85eec34cf944808ab18fc4c2138574720"
+    },
+    {
+      "path": "website-unpublished-working-copy/dist/.openai/hosting.json",
+      "size_bytes": 81,
+      "sha256": "082f3f9055962be6e90ebd3c30d2276b6e2bb996aeea3682b8d7d4ab210d546d"
+    },
+    {
+      "path": "website-unpublished-working-copy/dist/server/index.js",
+      "size_bytes": 3274783,
+      "sha256": "5472c0e44e968886b4f1e384acaa7e2c9e7c2644db5d02ebaca344e94889a7a8"
+    },
+    {
+      "path": "website-unpublished-working-copy/package.json",
+      "size_bytes": 231,
+      "sha256": "caefd86691209ec50c610eb3a5d95a88a744ccf6ac05a9637fc5c7c855dfc743"
+    },
+    {
+      "path": "website-unpublished-working-copy/scripts/build.sh",
+      "size_bytes": 366,
+      "sha256": "76bddebeb2accb38b37de0673778d7bf3119bc7da7ed5ae4c1d4c9884969848f"
+    },
+    {
+      "path": "website-unpublished-working-copy/scripts/compile-worker.mjs",
+      "size_bytes": 1248,
+      "sha256": "f484b8cfa8d775f7e9cbbaebbc169b4824e048021862a87568630bf4a9b982ee"
+    },
+    {
+      "path": "website-unpublished-working-copy/scripts/preview.mjs",
+      "size_bytes": 1539,
+      "sha256": "f5fad0dff8bce5aecf4e73a54b00015c93da33cfe840a31465228982a981553f"
+    },
+    {
+      "path": "website-unpublished-working-copy/scripts/validate-artifact.mjs",
+      "size_bytes": 2158,
+      "sha256": "67ad559de32b3b2513acbfbcf8203a55e38a177dbd564afe82078b55e68f785b"
+    },
+    {
+      "path": "website-unpublished-working-copy/tests/creator.test.mjs",
+      "size_bytes": 5116,
+      "sha256": "082d5527ef049a03d17ec32d28b3aa1f960879cb105f2bfa82409a6ed050d993"
+    },
+    {
+      "path": "website-unpublished-working-copy/tests/roulette.test.mjs",
+      "size_bytes": 3588,
+      "sha256": "fdcf080b75d3a8102e002ff5a9a1e9378bf17854ae14ba597b2cae5a2ca22060"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/app-icon.svg",
+      "size_bytes": 467,
+      "sha256": "a864fefec76ae2f9105a3bac9f7b4a8495e09d588d3e385de615831660ea29e7"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/app.js",
+      "size_bytes": 38548,
+      "sha256": "4d95e098682fdee23280f8570118dd362d5d728f3297ff734c6044052544f077"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/classic.html",
+      "size_bytes": 26330,
+      "sha256": "048f1376aafd521afa6a9b445ab816c0a07073619313e197bbdae1b00fdf319c"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/index.html",
+      "size_bytes": 17172,
+      "sha256": "31e1c5d5285b5dcebafad824b4fa1fccaafd0e174ef82bc3c026e0c683ceb969"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/manifest.webmanifest",
+      "size_bytes": 245,
+      "sha256": "93548ec622c53182004de2433327aeecdc03d4c048b4b7d97186795dfeab44b4"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/arcade.jpg",
+      "size_bytes": 317050,
+      "sha256": "df449d135d00b641119b52306c39595858d1baf1a755c41f4d8f906c28ddf5e4"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/city.jpg",
+      "size_bytes": 212409,
+      "sha256": "1bceabdf4eee68a26fb4590b4ffa757f678457ae9e24442584b61bfd150b452b"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/editorial.ttf",
+      "size_bytes": 193380,
+      "sha256": "861f838d481d28cbbd4793e45dc02f01d04c81e06ed98ab2779ca152ace9f27b"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/inter-bold.ttf",
+      "size_bytes": 344072,
+      "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/inter-light.ttf",
+      "size_bytes": 343320,
+      "sha256": "b5d77067f596f8869f856ce593975c870af67421c8ed3854e88a861a47f3f422"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/inter-regular.ttf",
+      "size_bytes": 342408,
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/mono.ttf",
+      "size_bytes": 98320,
+      "sha256": "508a2a382b46a55be24d9edb70ce7d59be695cd5808e641fda24c40864b0d5d2"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/neon.jpg",
+      "size_bytes": 285375,
+      "sha256": "202eb18f22da234fbc6e7070161e32142b1d87e427e85797132983dce670cce4"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/media/script.ttf",
+      "size_bytes": 81140,
+      "sha256": "9ef04a03a7e36872dbb179ed3fbb11fde004bd01e35416c3270023f7a91dd4f4"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette-community.mjs",
+      "size_bytes": 11327,
+      "sha256": "89d6817704be996d59e02499b028589430da0af97dca8d0dc67bb2abd6286ab3"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette-core.mjs",
+      "size_bytes": 16424,
+      "sha256": "edb2f11303e72c4993e5966d80cbabcb3de423c1292b4929d8d2e09c2fe5ed0c"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette-media.mjs",
+      "size_bytes": 2492,
+      "sha256": "a5f87da0e3c611f52beb3242d82986a7232721265934641fdbd80f19057df111"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette-render.mjs",
+      "size_bytes": 12793,
+      "sha256": "ed0c96260e56719f41f84d404ec4db0ecbfc9b30168d89e2486b530683502acf"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette-store.mjs",
+      "size_bytes": 1947,
+      "sha256": "61e54c77a4fe77a7d86962d0396b5ec89e3e04fefb95e9af2faba2bfb38c1460"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette.css",
+      "size_bytes": 29080,
+      "sha256": "48ecb3fada4bab788596cae45ebf39f4a2190d7465b8eb5cd55d92fe68d36191"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette.html",
+      "size_bytes": 12476,
+      "sha256": "83677abe99146f1a84fc01bc52f948b437ff945addb1994df73f8bc3b5ce85fe"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/roulette.js",
+      "size_bytes": 40453,
+      "sha256": "1e84b432d640858fd6010e3388662dfc110d9638572d9290b5f86d5768d6466e"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/studio.js",
+      "size_bytes": 27601,
+      "sha256": "c56dd69983bf4ae0d4d11282ca5d6eea0967ac746f3aa1b72622d8b1f5ce028a"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/style.css",
+      "size_bytes": 41815,
+      "sha256": "2fbb5f71309fcf93a888976058294e5697a772c99fcbfb6941d130937cde43f3"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/sw.js",
+      "size_bytes": 1202,
+      "sha256": "6d6163a9203b4a9b13072e12fa6bacfe2344c4326583723735e0b482007b15e8"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/announcement.svg",
+      "size_bytes": 670,
+      "sha256": "f96502ac0f604c0914a43601b14cd51c7feed38ebe9a18bf0c50b51b4633fc5b"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/collage.svg",
+      "size_bytes": 975,
+      "sha256": "8f422fb30ad5b290cb9c35e8c475b2bec84837606bfeacb97c002d448cea011d"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/cover.svg",
+      "size_bytes": 890,
+      "sha256": "d385a8131bf3e714829efe35f29fd5d522a81ffad7e681756def5b25aa0f95da"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/editorial.svg",
+      "size_bytes": 867,
+      "sha256": "43c2b13062c7e4f6b540226bb87f0c2956cc7fa8d1ded4da5f389017dd5a77d8"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/film.svg",
+      "size_bytes": 843,
+      "sha256": "49546f09b27663c45cd0e83b911f124578b490f3e7a5684e8ac0e6b1e30bbf3c"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/product.svg",
+      "size_bytes": 1045,
+      "sha256": "141aef668ecd9abda682502138d053b3dfd4ed672e6181cc1bf6a24111404c5f"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/quote.svg",
+      "size_bytes": 701,
+      "sha256": "6a7682c4fa2f238b24507c0c6b1c1a6ea0ee302aa2b367fc34fc05eec00700a9"
+    },
+    {
+      "path": "website-unpublished-working-copy/web/templates/social.svg",
+      "size_bytes": 819,
+      "sha256": "2a15588078c05adc9f7524d9d945efc3b7f81312ad0614e40876a1fbb951ffb0"
+    },
+    {
+      "path": "website-unpublished-working-copy/worker/handler.js",
+      "size_bytes": 842,
+      "sha256": "f8f0f3b4e72e7f9c50b4099b2f8a076c593a484a4bfc81f4ab438bd0a2fe192d"
+    },
+    {
+      "path": "website-unpublished-working-copy/worker/index.js",
+      "size_bytes": 3274783,
+      "sha256": "5472c0e44e968886b4f1e384acaa7e2c9e7c2644db5d02ebaca344e94889a7a8"
+    },
+    {
+      "path": "website-unpublished-working-copy/worker/template-api.mjs",
+      "size_bytes": 5588,
+      "sha256": "1db1da100108cf8d88aec5c06d59b9faadd41e2067eb861edb5b3bdf8f57d4c5"
+    }
+  ]
+}

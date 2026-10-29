@@ -1,0 +1,231 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -2,8 +2,8 @@
+ .expo/
+ build-ios/
+ web-build/
+-ios/
+-android/
++/ios/
++/android/
+ .env*
+ *.p12
+ *.mobileprovision
+--- /dev/null
++++ b/docs/RECOVERY_2026-10-26.md
+@@ -0,0 +1,42 @@
++# Post Roulette — original iPhone app recovery
++
++Updated October 26, 2026, America/New_York.
++
++## Continue the original phone app
++
++Halli clarified that she wants the original Post Roulette **app**, rather than the hosted website. The original native source is Expo / React Native, version **1.0.0**, in `native/`. Preserve its existing design and functionality. The earlier phrase “Test of Virtue” was not matched to a saved project; do not invent or merge another app from that transcription.
++
++The existing source project is `appgprj_6acee09d1c9c819186ab39ac24308123`. The hosted companion was confirmed active at version 14 before this recovery. Its version number is separate from the native app version. Website work already in progress in the previous checkout was preserved and excluded from this native recovery change.
++
++## Recovered functionality
++
++- Full-screen Spin and swipeable template views; eight bundled looks.
++- Full or selected-photo access, random camera-roll selection without immediate repeats, and manual photo selection.
++- Styled photo posts and sequences of up to six photos; editable text layers, stickers, fonts, framing, effects, timing and motion.
++- Local drafts and retained local copies of their photos.
++- PNG export and an iPhone MP4 encoder with a share sheet.
++- Optional local reminders with quiet hours, snooze, pause and frequency controls.
++
++The detailed approved direction remains in `APP_REQUIREMENTS.md`. The existing `../README.md` lists feature and device-verification limits.
++
++## Recovery fix
++
++The local MP4 encoder's Swift implementation and CocoaPods specification existed on disk, but the unanchored `ios/` ignore pattern also excluded their nested source folder. The ignore patterns now apply only to the generated top-level `native/ios` and `native/android` directories. Both custom encoder files are included in this source checkpoint so a fresh checkout or cloud build receives them.
++
++## Verified during recovery
++
++- All 16 native logic tests passed.
++- TypeScript checking passed after restoring the locked dependencies.
++- Native Apple signing and physical iPhone behavior remain unverified. There is no signed `.ipa`, TestFlight invite, or installable phone build to hand off from this environment.
++- Expo CLI reported that this environment is not logged in. An Expo project and usable Apple signing credentials are still required for a device build.
++
++## Remaining work
++
++1. Connect the intended Expo project and Apple signing, then build and install the original app on an iPhone. Never request passwords or signing secrets in chat.
++2. Verify Photos permissions, limited-library changes, spinning, editing, draft persistence, frame orientation and MP4 sharing on that phone.
++3. Native video-clip import/trimming, creator accounts, community publishing, cloud draft sync, AI captions and direct Metricool/social posting remain unfinished. Photo sequences can produce motion videos; that does not mean native video-clip import exists.
++4. Complete store/release disclosures, accessibility checks and production share-extension validation before an App Store release.
++
++Halli's browser/chat archival problem is separate. No chats were unarchived by the assistant; Apple sign-in did not complete. Do not restart that authentication attempt as part of the app work.
++
++Resume phrase: **Continue the original Post Roulette iPhone app from its October 26 recovery checkpoint.**
+--- /dev/null
++++ b/modules/post-roulette-renderer/ios/PostRouletteRenderer.podspec
+@@ -0,0 +1,17 @@
++Pod::Spec.new do |s|
++  s.name = 'PostRouletteRenderer'
++  s.version = '1.0.0'
++  s.summary = 'Local MP4 encoder for Post Roulette'
++  s.description = 'Encodes rendered Post Roulette frames as a silent H.264 MP4.'
++  s.author = 'Halli Castleberry'
++  s.homepage = 'https://post-roulette-halli.halliboo-castleberry.chatgpt.site'
++  s.license = { :type => 'Proprietary' }
++  s.platforms = { :ios => '16.4' }
++  s.swift_version = '5.9'
++  s.source = { :git => '' }
++  s.static_framework = true
++  s.dependency 'ExpoModulesCore'
++  s.frameworks = 'AVFoundation', 'CoreVideo', 'UIKit'
++  s.source_files = '**/*.{h,m,mm,swift}'
++  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
++end
+--- /dev/null
++++ b/modules/post-roulette-renderer/ios/PostRouletteRendererModule.swift
+@@ -0,0 +1,150 @@
++import ExpoModulesCore
++import AVFoundation
++import CoreVideo
++import UIKit
++
++public final class PostRouletteRendererModule: Module {
++  public func definition() -> ModuleDefinition {
++    Name("PostRouletteRenderer")
++
++    AsyncFunction("encode") { (frames: [String], fps: Int, width: Int, height: Int, promise: Promise) in
++      let encoder = FrameEncoder(frames: frames, fps: fps, width: width, height: height, promise: promise)
++      encoder.start()
++    }
++  }
++}
++
++// Each export has its own serial queue and settles its promise exactly once.
++private final class FrameEncoder {
++  private let frames: [String]
++  private let fps: Int
++  private let width: Int
++  private let height: Int
++  private let promise: Promise
++  private let queue = DispatchQueue(label: "postroulette.mp4", qos: .userInitiated)
++  private var writer: AVAssetWriter?
++  private var output: URL?
++  private var settled = false
++  private var finishing = false
++  private var index = 0
++  private var timeout: DispatchWorkItem?
++
++  init(frames: [String], fps: Int, width: Int, height: Int, promise: Promise) {
++    self.frames = frames
++    self.fps = fps
++    self.width = width
++    self.height = height
++    self.promise = promise
++  }
++
++  func start() {
++    queue.async { self.prepare() }
++  }
++
++  private func prepare() {
++    do {
++      guard (1...60).contains(fps), !frames.isEmpty, frames.count <= fps * 30,
++        (2...1920).contains(width), (2...1920).contains(height), width % 2 == 0, height % 2 == 0 else {
++        throw failure("Choose a video up to 30 seconds with even output dimensions.")
++      }
++      let manager = FileManager.default
++      let documents = try manager.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
++      let directory = documents.appendingPathComponent("exports", isDirectory: true)
++      try manager.createDirectory(at: directory, withIntermediateDirectories: true)
++      let destination = directory.appendingPathComponent("post-\(UUID().uuidString).mp4")
++      output = destination
++      let writer = try AVAssetWriter(outputURL: destination, fileType: .mp4)
++      self.writer = writer
++      let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
++        AVVideoCodecKey: AVVideoCodecType.h264,
++        AVVideoWidthKey: width,
++        AVVideoHeightKey: height,
++        AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 6_000_000, AVVideoExpectedSourceFrameRateKey: fps]
++      ])
++      input.expectsMediaDataInRealTime = false
++      guard writer.canAdd(input) else { throw failure("The phone could not prepare MP4 export.") }
++      writer.add(input)
++      let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
++        kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
++        kCVPixelBufferWidthKey as String: width,
++        kCVPixelBufferHeightKey as String: height,
++        kCVPixelBufferCGImageCompatibilityKey as String: true,
++        kCVPixelBufferCGBitmapContextCompatibilityKey as String: true,
++        kCVPixelBufferIOSurfacePropertiesKey as String: [:]
++      ])
++      guard writer.startWriting() else { throw writer.error ?? failure("MP4 export could not start.") }
++      writer.startSession(atSourceTime: .zero)
++      let watchdog = DispatchWorkItem { self.fail(self.failure("The MP4 encoder took too long. Try a shorter video.")) }
++      timeout = watchdog
++      queue.asyncAfter(deadline: .now() + 120, execute: watchdog)
++      input.requestMediaDataWhenReady(on: queue) {
++        guard !self.settled, !self.finishing else { return }
++        while input.isReadyForMoreMediaData && !self.settled {
++          if self.index == self.frames.count {
++            self.finishing = true
++            input.markAsFinished()
++            writer.endSession(atSourceTime: CMTime(value: Int64(self.frames.count), timescale: Int32(self.fps)))
++            writer.finishWriting {
++              self.queue.async {
++                guard !self.settled else { return }
++                if writer.status == .completed {
++                  self.settled = true
++                  self.timeout?.cancel()
++                  self.timeout = nil
++                  self.promise.resolve(destination.absoluteString)
++                } else {
++                  self.fail(writer.error ?? self.failure("The MP4 file could not finish saving."))
++                }
++              }
++            }
++            return
++          }
++          do {
++            try autoreleasepool {
++              let value = self.frames[self.index]
++              let url = value.hasPrefix("/") ? URL(fileURLWithPath: value) : URL(string: value)
++              guard let url, url.isFileURL, let image = UIImage(contentsOfFile: url.path)?.cgImage else {
++                throw self.failure("A rendered frame could not open. Please export again.")
++              }
++              guard let pool = adaptor.pixelBufferPool else { throw self.failure("The video frame pool is unavailable.") }
++              var optionalBuffer: CVPixelBuffer?
++              guard CVPixelBufferPoolCreatePixelBuffer(kCFAllocatorDefault, pool, &optionalBuffer) == kCVReturnSuccess,
++                let buffer = optionalBuffer else { throw self.failure("The phone ran out of video memory.") }
++              CVPixelBufferLockBaseAddress(buffer, [])
++              defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
++              let bitmapInfo = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
++              guard let context = CGContext(data: CVPixelBufferGetBaseAddress(buffer), width: self.width, height: self.height,
++                bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpaceCreateDeviceRGB(),
++                bitmapInfo: bitmapInfo) else { throw self.failure("A video frame could not be drawn.") }
++              context.interpolationQuality = .high
++              context.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(self.width), height: CGFloat(self.height)))
++              guard adaptor.append(buffer, withPresentationTime: CMTime(value: Int64(self.index), timescale: Int32(self.fps))) else {
++                throw writer.error ?? self.failure("A video frame could not be encoded.")
++              }
++            }
++            self.index += 1
++          } catch {
++            self.fail(error)
++            return
++          }
++        }
++      }
++    } catch {
++      fail(error)
++    }
++  }
++
++  private func failure(_ message: String) -> NSError {
++    NSError(domain: "PostRouletteRenderer", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
++  }
++
++  private func fail(_ error: Error) {
++    guard !settled else { return }
++    settled = true
++    timeout?.cancel()
++    timeout = nil
++    writer?.cancelWriting()
++    if let output { try? FileManager.default.removeItem(at: output) }
++    promise.reject("ERR_POST_ROULETTE_VIDEO", error.localizedDescription)
++  }
++}

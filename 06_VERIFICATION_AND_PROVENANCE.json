@@ -1,0 +1,76 @@
+{
+  "prepared_at_utc": "2026-10-26T22:12:01.392732+00:00",
+  "user_facing_date": "2026-10-26 America/New_York",
+  "project_id": "appgprj_6acee09d1c9c819186ab39ac24308123",
+  "website_url": "https://post-roulette-halli.halliboo-castleberry.chatgpt.site",
+  "website_version": 15,
+  "website_commit": "1918c9f1b7f5b2d511ec8b46c2cc61495e0b804f",
+  "saved_version_id": "appgprj_6acee09d1c9c819186ab39ac24308123~appgver_f056d482f6208191a3a3e12e669ee0ce",
+  "deployment_id": "appgdep_6adf9f02f1888191bdbcf260ee91f696",
+  "deployment_status": "succeeded",
+  "audience": "owner-private",
+  "native_version": "1.0.0",
+  "native_recovery_base_commit": "6de623eb34df44feca21c86fac1f53f383a0992d",
+  "native_recovery_differences_from_published_native": [
+    ".gitignore",
+    "docs/RECOVERY_2026-10-26.md",
+    "modules/post-roulette-renderer/ios/PostRouletteRenderer.podspec",
+    "modules/post-roulette-renderer/ios/PostRouletteRendererModule.swift"
+  ],
+  "unpublished_working_copy_base_commit": "6de623eb34df44feca21c86fac1f53f383a0992d",
+  "checks_this_handoff": [
+    {
+      "target": "published-web-v15",
+      "command": "npm test",
+      "result": "passed",
+      "passed_tests": 13
+    },
+    {
+      "target": "published-web-v15",
+      "command": "node scripts/validate-artifact.mjs",
+      "result": "passed"
+    },
+    {
+      "target": "unpublished-web-working-copy",
+      "command": "npm test",
+      "result": "passed",
+      "passed_tests": 16
+    },
+    {
+      "target": "recovered-native-v1.0.0",
+      "command": "npm test",
+      "result": "passed",
+      "passed_tests": 16
+    },
+    {
+      "target": "recovered-native-v1.0.0",
+      "command": "npm run typecheck",
+      "result": "not run successfully",
+      "reason": "tsc executable unavailable; dependencies not installed in this checkout"
+    }
+  ],
+  "not_verified_this_handoff": [
+    "browser end-to-end interactions",
+    "physical iPhone behavior",
+    "Swift compilation",
+    "Apple signing",
+    "installable iPhone build",
+    "real multi-account template use"
+  ],
+  "not_included": [
+    "Git credentials",
+    "hosting bypass tokens",
+    "Apple signing credentials",
+    "personal camera roll",
+    "browser/device draft databases",
+    "hosted private template records",
+    "signed IPA or TestFlight build",
+    "node_modules dependency installations"
+  ],
+  "export_notes": [
+    "Published website copied with git archive from exact saved version 15 commit.",
+    "Native recovery copied from tracked and non-ignored untracked native files, preserving the two restored encoder files and corrected ignore patterns.",
+    "Unpublished web copy preserved separately without native duplication; generated bundles are snapshots and may be stale relative to authored work.",
+    "No project source, website publication or access policy was changed for the handoff."
+  ]
+}

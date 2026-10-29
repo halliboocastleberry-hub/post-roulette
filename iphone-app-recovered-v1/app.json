@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Post Roulette",
+    "slug": "post-roulette-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "postroulette",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hallicastleberry.postroulette",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.hallicastleberry.postroulette"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos to turn your moments into posts.",
+          "cameraPermission": "Take a photo for your next Post Roulette post.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-sharing",
+        {
+          "ios": {
+            "enabled": true,
+            "activationRule": {
+              "supportsImageWithMaxCount": 20
+            }
+          },
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "image/*"
+            ],
+            "multipleShareMimeTypes": [
+              "image/*"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-file-system",
+        {
+          "enableFileSharing": true,
+          "supportsOpeningDocumentsInPlace": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Post Roulette to randomly choose from your full library or only the photos you select, and turn them into posts.",
+          "savePhotosPermission": "Save the posts you choose to your photo library.",
+          "granularPermissions": [
+            "photo"
+          ],
+          "preventAutomaticLimitedAccessAlert": true
+        }
+      ]
+    ]
+  }
+}
