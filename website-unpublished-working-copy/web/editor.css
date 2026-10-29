@@ -75,6 +75,14 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .bar-item{position:absolute;height:26px;border-radius:6px;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;border:2px solid transparent}
 .bar-item.text{background:#3a2f6b;color:#e9e3ff}
 .bar-item.sticker{background:#5b2c26;color:#ffe2db}
+.bar-item.audio{color:#fff;background-color:#1d4a32;border-color:transparent}
+.bar-item.audio.voice{background-color:#6b3a1f}
+.bar-item.audio.sel{border-color:#fff}
+.bar-item.add-sound{background:#ffffff0d;border:1px dashed #ffffff40;color:#cfd8d2;cursor:pointer;font-weight:600}
+.rights{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #ffffff1c;border-radius:12px}
+.rights label{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.5;color:#dfe6d9}
+.rights input{width:20px;height:20px;accent-color:var(--lime);flex:none}
+.look small.new{align-self:center;font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#14200b;background:var(--lime);border-radius:4px;padding:1px 5px}
 .bar-item.effect{background:#163d3f;color:#bff7f9}
 .bar-item.sel{border-color:#fff}
 .bar-item .handle{display:none;width:12px;background:#fff}

@@ -1,20 +1,25 @@
 import {sceneAt} from './roulette-core.mjs';
-const families={sans:'Studio, Arial, sans-serif',serif:'Editorial, Georgia, serif',mono:'StudioMono, monospace',script:'Script, cursive'};
+// The four bundled faces plus display faces loaded from Google Fonts (each with a fallback).
+export const families={sans:'Studio, Arial, sans-serif',serif:'Editorial, Georgia, serif',mono:'StudioMono, monospace',script:'Script, cursive',
+  anton:'Anton, Impact, sans-serif',bebas:'"Bebas Neue", Impact, sans-serif',archivo:'"Archivo Black", "Arial Black", sans-serif',unbounded:'Unbounded, "Arial Black", sans-serif',syne:'Syne, Arial, sans-serif',
+  playfair:'"Playfair Display", Georgia, serif',dmserif:'"DM Serif Display", Georgia, serif',abril:'"Abril Fatface", Georgia, serif',instrument:'"Instrument Serif", Georgia, serif',
+  pacifico:'Pacifico, cursive',caveat:'Caveat, cursive',marker:'"Permanent Marker", cursive',lobster:'Lobster, cursive',monoton:'Monoton, Impact, sans-serif'};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-export const dimensions=ratio=>ratio==='square'?[1080,1080]:ratio==='feed'?[1080,1350]:[1080,1920];
+export const dimensions=ratio=>ratio==='square'?[1080,1080]:ratio==='feed'?[1080,1350]:ratio==='wide'?[1920,1080]:[1080,1920];
 
 function cover(ctx,item,progress,motion,settings,w,h){
   if(!item?.element)return;
   const el=item.element,iw=el.videoWidth||el.naturalWidth||el.width,ih=el.videoHeight||el.naturalHeight||el.height;
   if(!iw||!ih)return;
-  const push=motion==='push'?1+progress*.13:motion==='drift'?1.09+Math.sin(progress*Math.PI)*.04:motion==='pan'?1.14:1;
+  const beat=1-Math.pow(1-((progress*4)%1),3);
+  const push=motion==='push'?1+progress*.13:motion==='drift'?1.09+Math.sin(progress*Math.PI)*.04:motion==='pan'?1.14:motion==='zoomout'?1.22-progress*.22:motion==='punch'?1.04+.09*(1-beat):motion==='tilt'?1.16:motion==='kenburns'?1.06+progress*.16:1;
   const scale=Math.max(w/iw,h/ih)*push*(settings?.zoom||1),dw=iw*scale,dh=ih*scale;
   const dx=(w-dw)/2+(settings?.panX||0)*(dw-w)/2+(motion==='pan'?(progress-.5)*(dw-w)*.8:0);
-  const dy=(h-dh)/2+(settings?.panY||0)*(dh-h)/2;
+  const dy=(h-dh)/2+(settings?.panY||0)*(dh-h)/2+(motion==='kenburns'?(progress-.5)*(dh-h)*.6:0);
   ctx.save();
   // Per-clip colour filter from the editor (CSS filter functions only).
   if(typeof settings?.filter==='string'&&/^[a-z0-9().%\s-]+$/i.test(settings.filter)&&settings.filter.trim())ctx.filter=((ctx.filter&&ctx.filter!=='none')?ctx.filter+' ':'')+settings.filter;
-  ctx.translate(w/2,h/2);if(settings?.flip)ctx.scale(-1,1);ctx.rotate((settings?.rotation||0)*Math.PI/180);ctx.drawImage(el,dx-w/2,dy-h/2,dw,dh);ctx.restore();
+  ctx.translate(w/2,h/2);if(settings?.flip)ctx.scale(-1,1);ctx.rotate(((settings?.rotation||0)+(motion==='tilt'?(progress-.5)*7:0))*Math.PI/180);ctx.drawImage(el,dx-w/2,dy-h/2,dw,dh);ctx.restore();
 }
 
 function composition(ctx,post,media,scene,w,h){
@@ -27,6 +32,8 @@ function composition(ctx,post,media,scene,w,h){
     cover(ctx,item,scene.progress,post.motion,post.clipSettings?.[id],pw,ph);ctx.restore();
   };
   const paper=color=>{ctx.fillStyle=color;ctx.fillRect(0,0,w,h);};
+  const S=Math.min(w,h)/1080;
+  const tag=(text,x,y,align='left')=>{ctx.save();ctx.font=`700 ${34*S}px ${families.sans}`;ctx.textAlign=align;ctx.textBaseline='top';const tw=ctx.measureText(text).width;ctx.fillStyle='#000b';ctx.fillRect(align==='right'?x-tw-24*S:x-12*S,y-8*S,tw+36*S,52*S);ctx.fillStyle='#fff';ctx.fillText(text,align==='right'?x-6*S:x+6*S,y);ctx.restore();};
   const line=(x,y,pw,ph,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,pw,ph);};
   if(['full','spotlight','magazine','poster','ribbon','countdown','neon'].includes(layout))photo(0,0,0,w,h);
   if(layout==='polaroid'){paper('#f1e8d6');photo(0,w*.09,h*.12,w*.82,h*.51,-4,16*w/1080);}
@@ -51,6 +58,13 @@ function composition(ctx,post,media,scene,w,h){
   if(layout==='poster'){line(0,h*.06,w,h*.32,'#06120bdd');line(w*.06,h*.81,w*.88,h*.012,accent);}
   if(layout==='ribbon'){ctx.save();ctx.translate(w*.5,h*.77);ctx.rotate(-7*Math.PI/180);line(-w*.65,-h*.035,w*1.3,h*.07,accent);ctx.fillStyle='#17250d';ctx.font=`700 ${w*.04}px Studio`;ctx.textAlign='center';ctx.fillText('NEW • NOW • YOUR NEXT FAVORITE',0,w*.015);ctx.restore();}
   if(layout==='countdown'){ctx.fillStyle=accent;ctx.font=`700 ${w*.32}px Studio`;ctx.textAlign='left';ctx.globalAlpha=.7;ctx.fillText(String(scene.index+1).padStart(2,'0'),w*.07,h*.29);ctx.globalAlpha=1;}
+  if(['vlog','pov','grwm','storytime','reel','lowerthird','review'].includes(layout))photo(0,0,0,w,h);
+  if(layout==='beforeafter'){const split=w*clamp(.12+scene.progress*1.2,.12,.5);photo(0,0,0,w,h);ctx.save();ctx.beginPath();ctx.rect(split,0,w-split,h);ctx.clip();photo(1,0,0,w,h);ctx.restore();line(split-3*S,0,6*S,h,'#ffffff');tag('BEFORE',w*.05,h*.06);tag('AFTER',w*.95,h*.06,'right');}
+  if(layout==='rank'){photo(0,0,0,w,h);const n=Math.max(1,ids.length)-scene.index;ctx.save();ctx.fillStyle=accent;ctx.font=`900 ${Math.min(w,h)*.42}px ${families.anton}`;ctx.textAlign='left';ctx.textBaseline='top';ctx.shadowColor='#000a';ctx.shadowBlur=30*S;ctx.fillText('#'+n,w*.06,h*.05);ctx.restore();}
+  if(layout==='quote'){paper('#0b0a09');ctx.save();ctx.globalAlpha=.32;photo(0,0,0,w,h);ctx.restore();const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b0a09cc');g.addColorStop(.5,'#0b0a0955');g.addColorStop(1,'#0b0a09ee');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.fillStyle=accent;ctx.font=`400 ${Math.min(w,h)*.5}px ${families.playfair}`;ctx.textAlign='center';ctx.textBaseline='top';ctx.globalAlpha=.85;ctx.fillText('\u201C',w*.5,h*.12);ctx.globalAlpha=1;line(w*.42,h*.8,w*.16,2*S,accent);}
+  if(layout==='lowerthird'){const y=h*.74;ctx.fillStyle='#000a';ctx.fillRect(0,y-h*.02,w*.62*Math.min(1,scene.time*2.5+.001),h*.16);line(0,y-h*.02,w*.012,h*.16,accent);}
+  if(layout==='review'){const g=ctx.createLinearGradient(0,h*.55,0,h);g.addColorStop(0,'#0000');g.addColorStop(1,'#000d');ctx.fillStyle=g;ctx.fillRect(0,h*.55,w,h*.45);}
+  if(layout==='vlog'){ctx.save();ctx.strokeStyle='#ffffffcc';ctx.lineWidth=3*S;const m=36*S,c=60*S;for(const [x,y,sx,sy] of [[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]]){ctx.beginPath();ctx.moveTo(x,y+sy*c);ctx.lineTo(x,y);ctx.lineTo(x+sx*c,y);ctx.stroke();}ctx.fillStyle='#ff3b30';ctx.beginPath();ctx.arc(m+30*S,m+80*S,10*S,0,Math.PI*2);ctx.globalAlpha=.5+.5*Math.round((scene.time*2)%1);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font=`700 ${26*S}px ${families.mono}`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('REC',m+50*S,m+80*S);ctx.restore();}
   if(layout==='neon'){ctx.save();ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.shadowColor=accent;ctx.shadowBlur=25;ctx.strokeRect(w*.09+Math.sin(scene.time)*8,h*.09,w*.82,h*.79);ctx.restore();}
 }
 
@@ -125,8 +139,8 @@ export function drawPost(ctx,post,media,time=0,{clean=true}={}){
   }
   if(!['polaroid','contact','ticket','letter','scrapbook','newspaper','gallery','minimal'].includes(post.layout)){const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,'#0004');shade.addColorStop(.4,'#0000');shade.addColorStop(1,'#0005');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);}
   const textTime=post.textMotion==='still'?100:scene.time;
-  type(ctx,post.title,post.textX??.5,post.textY??.43,148*(post.textSize||1)*(w/1080),post.font,post.ink,{...post,textEffect:post.textEffect||(post.effect==='chrome'?'chrome':'shadow')},w,h,textTime);
-  for(const layer of post.layers||[]){if(time<(layer.start||0)||time>(layer.end??scene.total))continue;type(ctx,layer.text,layer.x??.5,layer.y??.65,(layer.size||60)*w/1080,layer.font||post.font,layer.ink||post.ink,{...post,...layer,textEffect:layer.textEffect||'shadow',textMotion:layer.motion||'still'},w,h,time-(layer.start||0));}
+  type(ctx,post.title,post.textX??.5,post.textY??.43,148*(post.textSize||1)*(Math.min(w,h)/1080),post.font,post.ink,{...post,textEffect:post.textEffect||(post.effect==='chrome'?'chrome':'shadow')},w,h,textTime);
+  for(const layer of post.layers||[]){if(time<(layer.start||0)||time>(layer.end??scene.total))continue;type(ctx,String(layer.text||'').replace(/\{n\}/g,String(scene.index+1)).replace(/\{total\}/g,String(post.photoIds.length)),layer.x??.5,layer.y??.65,(layer.size||60)*Math.min(w,h)/1080,layer.font||post.font,layer.ink||post.ink,{...post,...layer,textEffect:layer.textEffect||'shadow',textMotion:layer.motion||'still'},w,h,time-(layer.start||0));}
   if(!clean){ctx.fillStyle='#ffffffa0';ctx.font=`18px ${families.mono}`;ctx.textAlign='center';ctx.fillText('POST ROULETTE',w/2,h-65);}
   ctx.restore();return scene;
 }

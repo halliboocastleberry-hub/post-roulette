@@ -36,3 +36,11 @@ The browser studio imports selected photos/video clips, creates a styled post on
 - `roulette-render.mjs` gained one additive line: an optional per-clip `filter` (CSS filter functions only).
 
 Checked in headless Chromium at 390, 820 and 1280 px: split/undo/redo, text, looks, a generated WebM clip imported, set to 2×, trimmed, played and exported as 1080×1920 MP4; no page errors. Not checked on a physical iPhone or in Safari.
+
+### Editor update — sound, long videos, creator templates (October 28, 2026, unpublished)
+
+- Sound: video clips keep their original sound (per-clip volume 0–200% and mute, master on/off); music and voiceover live on an Audio track with drag, trim, split, volume, fade in/out and mute. Voiceovers record from the microphone (or import a voice memo). Adding music requires confirming the user owns it, licensed it or has permission. Exports mix everything into the MP4/WebM.
+- Long videos: clips import at full length (the per-clip cap is now one hour in `clipDurations`), photos up to 60 s, and the ruler switches to minute marks.
+- 16:9 (`wide`, 1920×1080) joins 9:16, 4:5 and 1:1; text scales by the short side so it sizes correctly in every format.
+- Ten creator templates (Get Ready With Me, Day in My Life, Before & After, POV, Top 3, Quote Card, Honest Review, Storytime, Channel Intro, Monetize Your Life) with new layouts; 34 templates total. Looks now use 15 typefaces (Google Fonts with fallbacks) and new photo motions (zoom out, punch, Ken Burns, tilt). Template previews use their own sample framing.
+- Checked in headless Chromium: an 8-second clip with its own sound imported at full length; music was blocked until the rights box was ticked; the export decoded with an audio track (≈7.9 s, audible level); five new templates applied at phone width (Channel Intro switched to 16:9); no page errors. Not checked: microphone recording on a device, Safari/iPhone export, Google Fonts rendering (fonts are blocked in the test environment).
