@@ -1,0 +1,5 @@
+node_modules/
+native/node_modules/
+native/build-ios/
+native/.expo/
+*.log

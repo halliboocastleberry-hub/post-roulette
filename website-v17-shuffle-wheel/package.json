@@ -1,0 +1,1 @@
+{"name":"post-roulette-studio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node scripts/preview.mjs","build":"node scripts/compile-worker.mjs && bash scripts/build.sh","test":"node --test tests/*.test.mjs"}}
